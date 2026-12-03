@@ -17,6 +17,7 @@
         "mpd",
         "idle_inhibitor",
         "pulseaudio",
+        "custom/output-toggle",
         "network",
         "cpu",
         "memory",
@@ -165,6 +166,15 @@
             ]
         },
         "on-click": "pavucontrol"
+    },
+    "custom/output-toggle": {
+        "exec": "$HOME/.config/waybar/toggle-output.sh",
+        "return-type": "json",
+        "format": "{text}",
+        "tooltip": true,
+        "interval": 5,
+        "signal": 10,
+        "on-click": "$HOME/.config/waybar/toggle-output.sh toggle; pkill -SIGRTMIN+10 waybar"
     },
     "custom/media": {
         "format": "{icon} {}",
